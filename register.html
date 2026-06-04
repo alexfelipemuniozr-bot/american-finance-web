@@ -1,31 +1,212 @@
-<input id="user" placeholder="Usuario">
-<input id="pass" type="password" placeholder="Contraseña">
-<button onclick="register()">Registrarse</button>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrarse | American Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: rgba(18, 18, 18, 0.94);
+      --gold: #ffd700;
+      --gold-dark: #b98618;
+      --cyan: #00d9ff;
+      --text: #f7f7f7;
+      --muted: #b9b9b9;
+      --line: rgba(255, 215, 0, 0.22);
+      --danger: #ff6b6b;
+    }
 
-<script>
-function register() {
-  let user = document.getElementById("user").value;
-  let pass = document.getElementById("pass").value;
+    * { box-sizing: border-box; }
 
-  if (!user || !pass) {
-    alert("Completa los campos");
-    return;
-  }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Inter", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 215, 0, 0.16), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(0, 217, 255, 0.13), transparent 28%),
+        var(--bg);
+    }
 
-  let users = JSON.parse(localStorage.getItem("users")) || [];
+    main {
+      width: min(100%, 980px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.46);
+    }
 
-  let exists = users.find(u => u.user === user);
+    .brand {
+      display: grid;
+      align-content: center;
+      gap: 20px;
+      padding: clamp(28px, 5vw, 56px);
+      border-right: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.28);
+    }
 
-  if (exists) {
-    alert("El usuario ya existe");
-    return;
-  }
+    .brand img {
+      width: 180px;
+      max-width: 70%;
+    }
 
-  users.push({ user, pass });
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
 
-  localStorage.setItem("users", JSON.stringify(users));
+    h1 span { color: var(--gold); }
 
-  alert("Usuario creado correctamente");
-  window.location.href = "index.html";
-}
-</script>
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .form-panel {
+      padding: clamp(28px, 5vw, 56px);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 0 14px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 2px solid rgba(255, 215, 0, 0.34);
+      border-color: var(--gold);
+    }
+
+    button {
+      min-height: 50px;
+      border: 0;
+      border-radius: 6px;
+      color: #060606;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .message {
+      min-height: 22px;
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .switch {
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    a {
+      color: var(--gold);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; }
+      .brand { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="brand">
+      <img src="logo american finance-Photoroom.png" alt="American Finance">
+      <div>
+        <h1>Crea tu <span>cuenta</span></h1>
+        <p>Accede a cursos, herramientas y contenido educativo de American Finance con tu perfil personal.</p>
+      </div>
+    </section>
+
+    <section class="form-panel">
+      <p>Registro</p>
+      <h1>Empieza hoy</h1>
+      <form id="registerForm">
+        <label>
+          Nombre
+          <input id="name" name="name" autocomplete="name" required minlength="2" placeholder="Tu nombre">
+        </label>
+        <label>
+          Correo
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="correo@ejemplo.com">
+        </label>
+        <label>
+          Contraseña
+          <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+        </label>
+        <button type="submit">Registrarse</button>
+        <div class="message" id="message" role="alert"></div>
+      </form>
+      <p class="switch">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+      <p class="switch"><a href="index.html">Volver al inicio</a></p>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+    const button = form.querySelector("button");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+      button.disabled = true;
+
+      try {
+        await AmericanFinanceAuth.register(
+          form.elements.name.value,
+          form.elements.email.value,
+          form.elements.password.value
+        );
+        window.location.href = "home.html";
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
